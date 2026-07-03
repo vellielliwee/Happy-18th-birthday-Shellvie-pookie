@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 18th Birthday Shellvie</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(
+        135deg,
+        #fff8fc,
+        #ffd6e8,
+        #fff0f7
+    );
+    font-family:'Trebuchet MS', sans-serif;
+}
+
+/* Confetti */
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    top:-20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    to{
+        transform:translateY(120vh) rotate(720deg);
+    }
+}
+
+/* Cake Area */
+.cake-container{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.candles{
+    display:flex;
+    gap:4px;
+    margin-bottom:-5px;
+    z-index:3;
+}
+
+.candle{
+    width:8px;
+    height:40px;
+    background:#ffffff;
+    border-radius:3px;
+    position:relative;
+}
+
+.flame{
+    position:absolute;
+    width:10px;
+    height:15px;
+    background:gold;
+    border-radius:50% 50% 50% 50%;
+    top:-13px;
+    left:50%;
+    transform:translateX(-50%);
+    animation:flicker .6s infinite alternate;
+    box-shadow:0 0 12px orange;
+}
+
+@keyframes flicker{
+    from{
+        transform:translateX(-50%) scale(1);
+    }
+    to{
+        transform:translateX(-50%) scale(1.15);
+    }
+}
+
+/* Top Layer */
+.top-layer{
+    width:220px;
+    height:60px;
+    background:#ffe0ec;
+    border-radius:20px;
+    position:relative;
+    z-index:2;
+    border:3px solid #ff9fc6;
+}
+
+.top-layer::before{
+    content:"🍓 🍓 🍓 🍓 🍓";
+    position:absolute;
+    width:100%;
+    text-align:center;
+    top:12px;
+    font-size:20px;
+}
+
+/* Bottom Layer */
+.bottom-layer{
+    width:280px;
+    height:90px;
+    background:#fff7e8;
+    border-radius:20px;
+    border:3px solid #ff9fc6;
+    margin-top:-5px;
+    position:relative;
+}
+
+.bottom-layer::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:20px;
+    background:#ffb3cf;
+    top:0;
+    left:0;
+    border-radius:18px 18px 0 0;
+}
+
+/* Message */
+.message{
+    margin-top:35px;
+    text-align:center;
+    color:#c44c86;
+    font-size:1.5rem;
+    font-weight:bold;
+    max-width:700px;
+    padding:0 20px;
+    text-shadow:1px 1px 3px rgba(255,255,255,.7);
+}
+
+.heart{
+    color:#ff4f8b;
+}
+
+/* Sparkles */
+.sparkle{
+    position:absolute;
+    color:white;
+    font-size:18px;
+    animation:twinkle 1.5s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{
+        opacity:0.3;
+    }
+    to{
+        opacity:1;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="confetti-container"></div>
+
+<div class="cake-container">
+
+    <div class="candles" id="candles"></div>
+
+    <div class="top-layer"></div>
+    <div class="bottom-layer"></div>
+
+    <div class="message">
+        18 years in life Shellvie,<br>
+        you'll continue to shine like gold. I love you sm TvT<br>
+         "You don't need to become a bird in the air or fisn in the sea. You only need to do your best in life,
+          and all those thing you cherish will become your source of happiness."<br>
+         -Nahida
+        <span class="heart">&lt;3</span>
+    </div>
+
+</div>
+
+<script>
+// Create 18 candles
+const candleContainer = document.getElementById("candles");
+
+for(let i = 0; i < 18; i++){
+    const candle = document.createElement("div");
+    candle.className = "candle";
+
+    const flame = document.createElement("div");
+    flame.className = "flame";
+
+    candle.appendChild(flame);
+    candleContainer.appendChild(candle);
+}
+
+// Confetti
+const confettiContainer = document.getElementById("confetti-container");
+
+const colors = [
+    "#ff69b4",
+    "#ffd700",
+    "#ff8fab",
+    "#ffb3c6",
+    "#ffffff",
+    "#ffc0cb"
+];
+
+for(let i = 0; i < 120; i++){
+    const confetti = document.createElement("div");
+
+    confetti.classList.add("confetti");
+
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.backgroundColor =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    confetti.style.animationDuration =
+        (Math.random() * 4 + 4) + "s";
+
+    confetti.style.animationDelay =
+        (Math.random() * 5) + "s";
+
+    confetti.style.opacity = Math.random();
+
+    confettiContainer.appendChild(confetti);
+}
+</script>
+
+</body>
+</html>
